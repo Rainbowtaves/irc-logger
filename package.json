@@ -36,5 +36,10 @@
     "@eslint/js": "^10.0.1",
     "eslint": "^10.1.0",
     "globals": "^17.4.0"
+  },
+  "overrides": {
+    "cross-spawn": "^7.1.2",
+    "proxy-addr": "^2.0.8",
+    "ws": "^8.23.1"
   }
 }
