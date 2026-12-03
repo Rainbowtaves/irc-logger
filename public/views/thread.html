@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <base href="../">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title><%= it.thread.id %> · Thread · <%= it.thread.channel %> · <%= it.thread.date %> — irc-logger</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="favicon.png">
+</head>
+<body class="thread-page" data-channel="<%= encodeURIComponent(it.thread.channel) %>" data-date="<%= it.thread.date %>">
+    <header class="thread-header">
+        <a class="thread-back" href="?channel=<%= encodeURIComponent(it.thread.channel) %>&date=<%= it.thread.date %>">
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M11 5l-7 7 7 7M4 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+            Back to chat
+        </a>
+        <h1 class="thread-title"><span><%= it.thread.id %></span> <small>· #<%= it.thread.channel.replace(/^#/, '') %> · <%= it.thread.date %></small></h1>
+        <span class="thread-meta"><%= it.thread.count %> messages · auto-deletes after 7 days (<%= it.thread.expires %>) · Europe/Moscow (UTC+3)</span>
+    </header>
+
+    <main class="log thread-log">
+        <div class="log-feed" id="logFeed"><%~ it.thread.html %></div>
+    </main>
+
+    <div class="toast" id="toast" role="status">Link copied to clipboard</div>
+
+    <script src="js/thread.js"></script>
+</body>
+</html>

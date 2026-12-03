@@ -3,120 +3,121 @@
 <head>
     <meta charset="UTF-8">
     <title>Rainbowtaves' Logs</title>
-    <meta content="text/html;charset=utf-8" http-equiv="Content-Type">
-    <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
-    <link href="favicon.png" rel="icon" type="image/png"/>
-    <link href="css/semanticUI/semantic.min.css" rel="stylesheet" type="text/css">
-    <link href="css/bootstrap-datepicker.min.css" rel="stylesheet" type="text/css">
-    <link href="css/bootstrap.min.css" rel="stylesheet" type="text/css">
-    <link href="css/bootstrap.theme.css" rel="stylesheet" type="text/css">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link href="favicon.png" rel="icon" type="image/png">
     <link href="css/styles.css" rel="stylesheet" type="text/css">
 </head>
 <body>
-    <div class="main">
-        <button class="menuButton large ui grey circular icon button" onclick="hideMenu(this)" style="position: absolute; top: 5px; left: 5px; z-index: 500;">
-            <i class="list icon"></i>
+    <div class="app">
+        <button class="icon-btn menu-btn" id="openMenu" type="button" aria-label="Open menu" aria-expanded="false">
+            <svg class="icon-burger" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <svg class="icon-close" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         </button>
-        <div class="rightMenu" id="menu">
-                <button class="large ui grey circular icon button" onclick="hideMenu(this)" style="position: absolute; top: 5px; left: 5px;" >
-                    <i class="list icon"></i>
-                </button>
-            <h2 class="ui center aligned icon header" style="color: white;">
-                <i style="font-size: 40px" class="ui grey inverted circular archive icon"></i>
-                Logs
-            </h2>
-            <b>Server timezone:</b>
-            Europe/Moscow (UTC +3)
-
-            <hr class="solid">
-            <div class="form-check form-switch" style="font-size: 15px;">
-                <input class="form-check-input" type="checkbox" role="switch" id="autoScrollSwitch" checked>
-                <label class="form-check-label" for="autoScrollSwitch">Auto Scroll</label>
+        <aside class="sidebar" id="menu">
+            <div class="sidebar-top">
+                <div class="brand-block">
+                    <span class="brand-badge" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 5h18v4H3z"/><path d="M5 9v10h14V9M10 13h4" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/></svg>
+                    </span>
+                    <h1 class="brand">Logs</h1>
+                </div>
             </div>
-            <hr class="solid">
-            <div class="dropdown">
-                <input type="text"
-                       id="channelButton"
-                       class="form-control channel-select-input"
-                       placeholder="Find channel..."
-                       autocomplete="off"
-                       title="Type to filter channels, Enter to select first match">
-                <ul class="dropdown-menu dropdown-menu-right scrollable-menu" role="menu">
+
+            <span class="side-label">Channel</span>
+            <div class="channel-picker">
+                <div class="channel-field">
+                    <input type="text" id="channelButton" class="channel-select-input" placeholder="Choose channel..."
+                           autocomplete="off" role="combobox" aria-expanded="false"
+                           aria-controls="channelList" aria-label="Channel">
+                    <svg class="input-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 6h6M4 12h9M4 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </div>
+                <ul id="channelList" class="channel-list" role="listbox" aria-label="Channels">
                     <% it.dirs.forEach(function(dir) { %>
-                    <li>
-                        <a class="dropdown-item" href="#" onclick="changeChannel('<%= dir %>')"><%= dir %>
-                        </a>
-                    </li>
+                    <li role="option" class="channel-item" tabindex="-1"><%= dir %></li>
                     <% }) %>
                 </ul>
             </div>
 
-<!--                <% it.dirs.forEach(function(dir) { %>-->
-<!--                <li class="item">-->
-<!--                    <a data-target="#" data-toggle="pill"-->
-<!--                       href="#" onclick="changeChannel('<%= dir %>')"-->
-<!--                       tabindex="-1"><%= dir %>-->
-<!--                    </a>-->
-<!--                </li>-->
-<!--                <% }) %>-->
+            <span class="side-label">Date</span>
+            <div class="calendar" id="datepicker"></div>
 
-            <div style="margin-top: 15px;">
-                <div class="ui inverted left icon input search-wrapper">
-                    <input id="myInput" placeholder="Search.." type="search">
-                    <i class="search icon"></i>
-                    <button class="search-go-btn" onclick="change();">GO</button>
-                </div>
-                <div class="form-check" style="margin-top: 5px; font-size: 12px; width: 200px; text-align: left;">
-                    <input class="form-check-input" type="checkbox" id="caseSensitiveCheck">
-                    <label class="form-check-label" for="caseSensitiveCheck">case-sensitive</label>
-                </div>
-                <div id="datepicker"></div>
+            <span class="side-label">Search</span>
+            <div class="search-field">
+                <svg class="input-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <input type="search" id="myInput" class="search-input" placeholder="Search..." autocomplete="off" aria-label="Search">
+                <button class="search-go-btn" onclick="change();" type="button">GO</button>
+            </div>
+            <label class="check-row" for="caseSensitiveCheck">
+                <input type="checkbox" id="caseSensitiveCheck">
+                <span>case-sensitive</span>
+            </label>
+            <label class="check-row" for="autoScrollSwitch">
+                <input type="checkbox" id="autoScrollSwitch" role="switch" checked>
+                <span>Auto scroll</span>
+            </label>
+
+            <p class="hints-block">Timestamp click — copy permalink<br>Ctrl/⌘+click — start selection<br>Long-press (touch) — start selection</p>
+
+            <div class="disk-box">
+                <span class="disk-label"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 16h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="16" r="1.5" fill="currentColor"/></svg>Remaining space</span>
+                <span class="disk-value"><%= it.diskFree %> / <%= it.diskTotal %></span>
             </div>
 
+            <div class="credits">
+                <p>Thanks
+                    <a class="user-label" href="https://osu.ppy.sh/users/10113201"><img src="https://a.ppy.sh/10113201?1645791952.jpeg" alt="" aria-hidden="true">Bullet4fun</a>,
+                    <a class="user-label" href="https://osu.ppy.sh/users/672931"><img src="https://a.ppy.sh/672931?1628634992.png" alt="" aria-hidden="true">TicClick</a>,
+                    <a class="user-label" href="https://reyie.com"><img src="https://a.ppy.sh/1896725?1485003191.png" alt="" aria-hidden="true">Rey</a>
+                    <br>for helping me fill the site
+                    <br>and <a class="user-label violet" href="https://osu.ppy.sh/users/7461231"><img src="https://a.ppy.sh/7461231?1625560690.jpeg" alt="" aria-hidden="true">robloxxa</a> for refactoring backend</p>
+                <a class="user-label owner" href="https://rainbowtaves.ru"><img src="https://a.ppy.sh/10079847?1646391845.jpeg" alt="" aria-hidden="true">Rainbowtaves</a>
+                <span class="credits-year">&copy; 2020&ndash;<%= new Date().getFullYear() %></span>
+                <a class="user-label github-link" href="https://github.com/Rainbowtaves/irc-logger">
+                    <img src="icons/github.svg" alt="" aria-hidden="true">View this project on GitHub</a>
+                <a class="donate-btn" href="https://streamelements.com/rainbowtaves/tip" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                    Donate</a>
+            </div>
+        </aside>
+        <div class="backdrop" id="backdrop"></div>
 
-            <div style="min-height: 70px;" class="ui icon message">
-                <i style="font-size: 25px" class="tiny hdd outline icon"></i>
-                <div class="content">
-                    <div class="header">Remaining space</div>
-                                    <p><% function getSymbolByQuantity(bytes) {
-                                        let symbols = ['B', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB']
-                                        let exp = Math.floor(Math.log(bytes)/Math.log(1024))
-                                        return (bytes/Math.pow(1024, Math.floor(exp))).toFixed(2)+" "+symbols[exp]
-                                        } %>
-                                        <%= getSymbolByQuantity(it.diskSpace.free)+" / "+getSymbolByQuantity(it.diskSpace.size) %></p>
-                </div>
+        <main class="log" id="log" tabindex="-1">
+            <div class="log-header">
+                <b id="ctxChannel">—</b>
+                <span id="ctxDate">—</span>
+                <span>Europe/Moscow (UTC+3)</span>
             </div>
-            <hr class="solid">
-            <div>
-                Thanks <a class="ui mini image label" href="https://osu.ppy.sh/users/10113201"><img src="https://a.ppy.sh/10113201?1645791952.jpeg">Bullet4fun</a>,
-                <br>
-                <a class="ui mini image label" href="https://osu.ppy.sh/users/672931"><img src="https://a.ppy.sh/672931?1628634992.png">TicClick</a>,
-                <a class="ui mini image label" href="https://reyie.com"><img src="https://a.ppy.sh/1896725?1485003191.png">Rey</a>
-                <br>
-                for helping me fill the site
-                <br>
-                and <a class="ui mini violet image label" href="https://osu.ppy.sh/users/7461231"><img src="https://a.ppy.sh/7461231?1625560690.jpeg">robloxxa</a> for refactoring backend
-                <br>
-                © 2020 - <%= new Date().getFullYear() %>
-                <br>
-                <a class="ui mini orange image label" href="https://rainbowtaves.ru"><img src="https://a.ppy.sh/10079847?1646391845.jpeg">Rainbowtaves</a>
-                <br>
-                <a class="ui mini image label" href="https://github.com/Rainbowtaves/irc-logger"><img src="icons/github.svg">View this project on GitHub</a>
+            <div class="log-feed" id="logFeed">
+                <div class="log-placeholder"><h1>Choose channel and date</h1><p>Pick a channel, then a date, to load logs.</p></div>
             </div>
-            <hr>
-            <button class="ui scrolling inverted green button"
-                    onclick="window.location.href='https://streamelements.com/rainbowtaves/tip'" type="button"><i
-                    class="icon money bill alternate outline"></i> Donate</button>
-        </div>
-        <div class="log" id="log">
-            <h1 class="center text-center">Choose channel and date</h1><br>
-        </div>
+
+            <button class="scroll-bottom" id="scrollBottom" type="button" aria-label="Scroll to bottom">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v14m0 0l-6-6m6 6l6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+        </main>
     </div>
 
-    <script src="js/jquery-3.3.1.min.js"></script>
-    <script src="css/semanticUI/semantic.min.js"></script>
-    <script src="js/bootstrap.bundle.min.js"></script>
-    <script src="js/bootstrap-datepicker.min.js"></script>
+    <div class="chain-bar" id="chainBar" hidden>
+        <span class="chain-count" id="chainCount">0 messages selected</span>
+        <button class="chain-btn" id="copyChain" type="button">Copy chain link</button>
+        <button class="chain-btn chain-thread" id="createThread" type="button">Create thread</button>
+        <button class="chain-clear" id="clearChain" type="button" aria-label="Clear selection">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <span class="chain-naming" id="chainNaming" hidden>
+            <input class="chain-input" id="threadName" type="text" maxlength="32" placeholder="Name the thread…" spellcheck="false" autocomplete="off">
+            <button class="chain-btn" id="threadNameOk" type="button" aria-label="Create thread">
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+            </button>
+            <button class="chain-clear" id="threadNameCancel" type="button" aria-label="Cancel">
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+        </span>
+    </div>
+
+    <div class="toast" id="toast" role="status">Link copied to clipboard</div>
+
+    <script src="js/calendar.js"></script>
     <script src="js/index.js"></script>
 </body>
 </html>
